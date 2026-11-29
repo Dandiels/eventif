@@ -76,7 +76,7 @@ public class DataInitializer {
                 Evento eventoPublicado = new Evento();
                 eventoPublicado.setTitulo("Semana da Computacao IFCE");
                 eventoPublicado.setDescricao("Palestras, minicursos e oficinas sobre desenvolvimento de software, arquitetura e pesquisa.");
-                eventoPublicado.setLocal("Auditorio Central - IFCE Campus Fortaleza");
+                eventoPublicado.setLocal("Auditorio Central - IFCE Campus Maracanau");
                 eventoPublicado.setDataInicio(hoje.plusDays(10));
                 eventoPublicado.setDataFim(hoje.plusDays(13));
                 eventoPublicado.setStatus(StatusEvento.PUBLICADO);

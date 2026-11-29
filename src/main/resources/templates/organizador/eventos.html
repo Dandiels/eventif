@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Meus Eventos')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Meus Eventos</h1>
+        <a th:href="@{/organizador/eventos/novo}" class="btn btn-success">Novo Evento</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(eventos)}" class="alert alert-info">
+        Voce ainda nao cadastrou nenhum evento.
+    </div>
+
+    <div class="table-responsive" th:if="${!#lists.isEmpty(eventos)}">
+        <table class="table table-bordered align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr>
+                <th>Titulo</th>
+                <th>Categoria</th>
+                <th>Periodo</th>
+                <th>Status</th>
+                <th class="text-center">Acoes</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="evento : ${eventos}">
+                <td class="fw-semibold" th:text="${evento.titulo}">Titulo</td>
+                <td th:text="${evento.categoria.nome}">Categoria</td>
+                <td class="small">
+                    <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">Inicio</span>
+                    a
+                    <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">Fim</span>
+                </td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'bg-success' : (${evento.status.name() == 'ENCERRADO'} ? 'bg-dark' : 'bg-secondary')"
+                          th:text="${evento.status}">RASCUNHO</span>
+                </td>
+                <td class="text-center">
+                    <div class="d-flex flex-wrap justify-content-center gap-1">
+                        <a th:href="@{/organizador/eventos/{id}/editar(id=${evento.id})}"
+                           class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a th:href="@{/organizador/eventos/{id}/atividades(id=${evento.id})}"
+                           class="btn btn-sm btn-outline-success">Atividades</a>
+
+                        <form th:if="${evento.status.name() == 'RASCUNHO'}"
+                              th:action="@{/organizador/eventos/{id}/publicar(id=${evento.id})}"
+                              method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Publicar</button>
+                        </form>
+
+                        <form th:if="${evento.status.name() != 'ENCERRADO'}"
+                              th:action="@{/organizador/eventos/{id}/encerrar(id=${evento.id})}"
+                              method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-dark">Encerrar</button>
+                        </form>
+
+                        <form th:action="@{/organizador/eventos/{id}/excluir(id=${evento.id})}"
+                              method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

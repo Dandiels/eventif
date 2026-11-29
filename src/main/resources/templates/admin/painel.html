@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Administracao')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container flex-grow-1">
+    <h1 class="h3 mb-4">Administracao do Sistema</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h5 mb-3" th:text="${categoriaForm.id == null} ? 'Nova Categoria' : 'Editar Categoria'">Categoria</h2>
+                    <form th:action="@{/admin/categorias}" th:object="${categoriaForm}" method="post">
+                        <input type="hidden" th:field="*{id}">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome da categoria</label>
+                            <input type="text" id="nome" th:field="*{nome}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{nome}"></div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">Salvar</button>
+                            <a th:if="${categoriaForm.id != null}" th:href="@{/admin}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Categorias</h2>
+                    <table class="table table-bordered align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th class="text-center">Acoes</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="cat : ${categorias}">
+                            <td th:text="${cat.nome}">Categoria</td>
+                            <td class="text-center">
+                                <a th:href="@{/admin/categorias/{id}/editar(id=${cat.id})}"
+                                   class="btn btn-sm btn-outline-primary">Editar</a>
+                                <form th:action="@{/admin/categorias/{id}/excluir(id=${cat.id})}"
+                                      method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Usuarios e Perfil de Organizador</h2>
+                    <table class="table table-bordered align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Perfis</th>
+                            <th class="text-center">Organizador</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="usr : ${usuarios}">
+                            <td class="fw-semibold" th:text="${usr.nome}">Nome</td>
+                            <td th:text="${usr.email}">email</td>
+                            <td>
+                                <span class="badge bg-secondary me-1"
+                                      th:each="p : ${usr.perfis}"
+                                      th:text="${p.nome}">ROLE</span>
+                            </td>
+                            <td class="text-center">
+                                <form th:action="@{/admin/usuarios/{id}/organizador(id=${usr.id})}"
+                                      method="post">
+                                    <button type="submit"
+                                            class="btn btn-sm"
+                                            th:classappend="${usr.temPerfil('ROLE_ORGANIZADOR')} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                            th:text="${usr.temPerfil('ROLE_ORGANIZADOR')} ? 'Retirar' : 'Conceder'">Conceder</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

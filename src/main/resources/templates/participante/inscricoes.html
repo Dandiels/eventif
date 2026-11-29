@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Minhas Inscricoes')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container flex-grow-1">
+    <h1 class="h3 mb-4">Minhas Inscricoes</h1>
+
+    <div th:if="${#lists.isEmpty(inscricoes)}" class="alert alert-info">
+        Voce ainda nao possui inscricoes em atividades. <a th:href="@{/}">Explorar eventos</a>.
+    </div>
+
+    <div class="table-responsive" th:if="${!#lists.isEmpty(inscricoes)}">
+        <table class="table table-bordered align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr>
+                <th>Evento</th>
+                <th>Status do Evento</th>
+                <th>Atividade</th>
+                <th>Data e Horario</th>
+                <th>Presenca</th>
+                <th class="text-center">Acoes</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="insc : ${inscricoes}">
+                <td class="fw-semibold" th:text="${insc.atividade.evento.titulo}">Evento</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${insc.atividade.evento.status.name() == 'PUBLICADO'} ? 'bg-success' : (${insc.atividade.evento.status.name() == 'ENCERRADO'} ? 'bg-dark' : 'bg-secondary')"
+                          th:text="${insc.atividade.evento.status}">PUBLICADO</span>
+                </td>
+                <td>
+                    <div th:text="${insc.atividade.titulo}">Atividade</div>
+                    <small class="text-muted" th:text="${insc.atividade.tipo} + ' - ' + ${insc.atividade.cargaHoraria} + 'h'">Info</small>
+                </td>
+                <td class="small" th:text="${#temporals.format(insc.atividade.inicio, 'dd/MM/yyyy HH:mm')}">Data</td>
+                <td>
+                    <span th:if="${insc.presente}" class="badge bg-success">Presente</span>
+                    <span th:unless="${insc.presente}" class="badge bg-warning text-dark">Pendente / Ausente</span>
+                </td>
+                <td class="text-center">
+                    <form th:if="${agora.isBefore(insc.atividade.inicio)}"
+                          th:action="@{/participante/inscricoes/{id}/cancelar(id=${insc.id})}"
+                          method="post"
+                          class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar inscricao</button>
+                    </form>
+
+                    <a th:if="${insc.atividade.evento.status.name() == 'ENCERRADO' and insc.presente}"
+                       th:href="@{/participante/eventos/{id}/certificado(id=${insc.atividade.evento.id})}"
+                       class="btn btn-sm btn-success">Emitir certificado</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

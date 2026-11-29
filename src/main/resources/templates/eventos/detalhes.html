@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${evento.titulo})}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container flex-grow-1">
+    <div class="mb-3">
+        <a th:href="@{/}" class="btn btn-link px-0 text-decoration-none">← Voltar aos eventos</a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <span class="badge bg-success mb-2" th:text="${evento.categoria.nome}">Categoria</span>
+            <h1 class="h3" th:text="${evento.titulo}">Titulo do Evento</h1>
+            <p class="text-muted" th:text="${evento.descricao}">Descricao completa</p>
+            <div class="row small text-secondary">
+                <div class="col-md-4"><strong>Local:</strong> <span th:text="${evento.local}">Local</span></div>
+                <div class="col-md-4">
+                    <strong>Periodo:</strong>
+                    <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span>
+                    a
+                    <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>
+                </div>
+                <div class="col-md-4"><strong>Organizador:</strong> <span th:text="${evento.organizador.nome}">Nome</span></div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">Atividades</h2>
+
+    <div th:if="${#lists.isEmpty(atividades)}" class="alert alert-info">
+        Nenhuma atividade cadastrada para este evento ainda.
+    </div>
+
+    <div class="table-responsive" th:if="${!#lists.isEmpty(atividades)}">
+        <table class="table table-bordered align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr>
+                <th>Atividade</th>
+                <th>Tipo</th>
+                <th>Ministrante</th>
+                <th>Horario</th>
+                <th>Carga Horaria</th>
+                <th>Vagas Restantes</th>
+                <th class="text-center">Acao</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${atividades}">
+                <td class="fw-semibold" th:text="${item.atividade.titulo}">Atividade</td>
+                <td><span class="badge bg-secondary" th:text="${item.atividade.tipo}">PALESTRA</span></td>
+                <td th:text="${item.atividade.ministrante}">Ministrante</td>
+                <td class="small">
+                    <div th:text="${#temporals.format(item.atividade.inicio, 'dd/MM/yyyy HH:mm')}">Inicio</div>
+                    <div class="text-muted" th:text="'ate ' + ${#temporals.format(item.atividade.fim, 'dd/MM/yyyy HH:mm')}">Fim</div>
+                </td>
+                <td th:text="${item.atividade.cargaHoraria} + 'h'">2h</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${item.vagasRestantes > 0} ? 'bg-success' : 'bg-danger'"
+                          th:text="${item.vagasRestantes} + ' / ' + ${item.atividade.vagas}">10 / 30</span>
+                </td>
+                <td class="text-center">
+                    <form sec:authorize="hasRole('PARTICIPANTE')"
+                          th:if="${item.vagasRestantes > 0}"
+                          th:action="@{/participante/atividades/{id}/inscrever(id=${item.atividade.id})}"
+                          method="post">
+                        <input type="hidden" name="eventoId" th:value="${evento.id}">
+                        <button type="submit" class="btn btn-sm btn-success">Inscrever-se</button>
+                    </form>
+                    <span sec:authorize="hasRole('PARTICIPANTE')"
+                          th:if="${item.vagasRestantes == 0}"
+                          class="text-danger small fw-semibold">Esgotado</span>
+                    <a sec:authorize="!isAuthenticated()"
+                       th:href="@{/login}"
+                       class="btn btn-sm btn-outline-success">Entrar para inscrever</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
