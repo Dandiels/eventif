@@ -50,6 +50,15 @@ public class InscricaoService {
             throw new RegraNegocioException("As vagas para esta atividade estão esgotadas.");
         }
 
+        if (inscricaoRepository.existsConflitoHorario(
+                participante.getId(),
+                atividade.getId(),
+                atividade.getInicio(),
+                atividade.getFim())) {
+            throw new RegraNegocioException(
+                    "Você já possui inscrição em outra atividade com horário sobreposto.");
+        }
+
         Inscricao inscricao = new Inscricao(LocalDateTime.now(), false, participante, atividade);
         return inscricaoRepository.save(inscricao);
     }
