@@ -1,5 +1,6 @@
 package br.edu.ifce.eventif.service;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -171,6 +172,7 @@ public class EventoService {
             Usuario organizador) {
         Evento evento = buscarEventoDoOrganizador(eventoId, organizador);
         validarHorarioAtividade(evento, inicio, fim);
+        validarCargaHoraria(inicio, fim, cargaHoraria);
 
         Atividade atividade = new Atividade();
         atividade.setTitulo(titulo.trim());
@@ -197,6 +199,7 @@ public class EventoService {
             Usuario organizador) {
         Atividade atividade = buscarAtividadeDoOrganizador(atividadeId, organizador);
         validarHorarioAtividade(atividade.getEvento(), inicio, fim);
+        validarCargaHoraria(inicio, fim, cargaHoraria);
 
         long inscritosAtuais = inscricaoRepository.countByAtividadeId(atividade.getId());
         if (vagas < inscritosAtuais) {
@@ -254,6 +257,24 @@ public class EventoService {
                             + " a "
                             + evento.getDataFim().format(formatter)
                             + ").");
+        }
+    }
+
+    private void validarCargaHoraria(LocalDateTime inicio, LocalDateTime fim, Integer cargaHoraria) {
+        if (cargaHoraria == null || cargaHoraria <= 0) {
+            throw new RegraNegocioException("A carga horária deve ser maior que zero.");
+        }
+        Duration duracaoReal = Duration.between(inicio, fim);
+        Duration duracaoEsperada = Duration.ofHours(cargaHoraria);
+        if (!duracaoReal.equals(duracaoEsperada)) {
+            long horasReais = duracaoReal.toHours();
+            long minutosRestantes = duracaoReal.minusHours(horasReais).toMinutes();
+            String duracaoFormatada = minutosRestantes == 0
+                    ? horasReais + "h"
+                    : horasReais + "h e " + minutosRestantes + "min";
+            throw new RegraNegocioException(
+                    "A carga horária (" + cargaHoraria + "h) não corresponde ao intervalo informado ("
+                            + duracaoFormatada + ").");
         }
     }
 
