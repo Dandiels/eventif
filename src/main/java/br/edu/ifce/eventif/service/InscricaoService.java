@@ -61,6 +61,10 @@ public class InscricaoService {
         Atividade atividade = atividadeRepository.findWithEventoById(inscricao.getAtividade().getId())
                 .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
 
+        if (atividade.getEvento().getStatus() == StatusEvento.ENCERRADO) {
+            throw new RegraNegocioException("Não é possível cancelar inscrição de um evento encerrado.");
+        }
+
         if (!LocalDateTime.now().isBefore(atividade.getInicio())) {
             throw new RegraNegocioException("O cancelamento só é permitido antes do início da atividade.");
         }

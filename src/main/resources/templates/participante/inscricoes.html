@@ -42,7 +42,7 @@
                     <span th:unless="${insc.presente}" class="badge bg-warning text-dark">Pendente / Ausente</span>
                 </td>
                 <td class="text-center">
-                    <form th:if="${agora.isBefore(insc.atividade.inicio)}"
+                    <form th:if="${agora.isBefore(insc.atividade.inicio) and insc.atividade.evento.status.name() != 'ENCERRADO'}"
                           th:action="@{/participante/inscricoes/{id}/cancelar(id=${insc.id})}"
                           method="post"
                           class="d-inline">
