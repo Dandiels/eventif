@@ -1,32 +1,34 @@
 package br.edu.ifce.eventif.dto;
 
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import java.time.LocalDate;
-import org.springframework.format.annotation.DateTimeFormat;
 
 public class EventoForm {
 
     private Long id;
 
-    @NotBlank(message = "O titulo do evento e obrigatorio.")
-    @Size(max = 150, message = "O titulo deve ter no maximo 150 caracteres.")
+    @NotBlank(message = "O título do evento é obrigatório.")
+    @Size(max = 150, message = "O título deve ter no máximo 150 caracteres.")
     private String titulo;
 
-    @NotBlank(message = "A descricao do evento e obrigatoria.")
-    @Size(max = 2000, message = "A descricao deve ter no maximo 2000 caracteres.")
+    @NotBlank(message = "A descrição do evento é obrigatória.")
+    @Size(max = 2000, message = "A descrição deve ter no máximo 2000 caracteres.")
     private String descricao;
 
-    @NotBlank(message = "O local do evento e obrigatorio.")
-    @Size(max = 180, message = "O local deve ter no maximo 180 caracteres.")
+    @NotBlank(message = "O local do evento é obrigatório.")
+    @Size(max = 180, message = "O local deve ter no máximo 180 caracteres.")
     private String local;
 
-    @NotNull(message = "A data de inicio e obrigatoria.")
+    @NotNull(message = "A data de início é obrigatória.")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dataInicio;
 
-    @NotNull(message = "A data de fim e obrigatoria.")
+    @NotNull(message = "A data de fim é obrigatória.")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dataFim;
 

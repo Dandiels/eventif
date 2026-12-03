@@ -1,13 +1,15 @@
 package br.edu.ifce.eventif.service;
 
+import java.util.List;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import br.edu.ifce.eventif.model.Perfil;
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.PerfilRepository;
 import br.edu.ifce.eventif.repository.UsuarioRepository;
-import java.util.List;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
@@ -29,11 +31,11 @@ public class UsuarioService {
     public Usuario cadastrarParticipante(String nome, String email, String senhaPura) {
         String emailNormalizado = normalizarEmail(email);
         if (usuarioRepository.existsByEmail(emailNormalizado)) {
-            throw new RegraNegocioException("Ja existe uma conta cadastrada com este e-mail.");
+            throw new RegraNegocioException("Já existe uma conta cadastrada com este e-mail.");
         }
 
         Perfil perfilParticipante = perfilRepository.findByNome("ROLE_PARTICIPANTE")
-                .orElseThrow(() -> new RegraNegocioException("Perfil ROLE_PARTICIPANTE nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Perfil ROLE_PARTICIPANTE não encontrado."));
 
         Usuario usuario = new Usuario();
         usuario.setNome(nome.trim());
@@ -49,7 +51,7 @@ public class UsuarioService {
     public Usuario buscarPorEmail(String email) {
         String emailNormalizado = normalizarEmail(email);
         return usuarioRepository.findByEmail(emailNormalizado)
-                .orElseThrow(() -> new RegraNegocioException("Usuario nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Usuário não encontrado."));
     }
 
     @Transactional(readOnly = true)
@@ -59,10 +61,10 @@ public class UsuarioService {
 
     public Usuario alternarPerfilOrganizador(Long usuarioId) {
         Usuario usuario = usuarioRepository.findById(usuarioId)
-                .orElseThrow(() -> new RegraNegocioException("Usuario nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Usuário não encontrado."));
 
         Perfil perfilOrganizador = perfilRepository.findByNome("ROLE_ORGANIZADOR")
-                .orElseThrow(() -> new RegraNegocioException("Perfil ROLE_ORGANIZADOR nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Perfil ROLE_ORGANIZADOR não encontrado."));
 
         if (usuario.temPerfil("ROLE_ORGANIZADOR")) {
             usuario.removerPerfil(perfilOrganizador);

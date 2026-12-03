@@ -12,8 +12,8 @@
 
     <h1 class="h3 mb-1" th:text="'Atividades: ' + ${evento.titulo}">Atividades</h1>
     <p class="text-muted mb-4">
-        Periodo do evento:
-        <strong th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">Inicio</strong>
+        Período do evento:
+        <strong th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">Início</strong>
         a
         <strong th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">Fim</strong>
     </p>
@@ -28,7 +28,7 @@
                         <input type="hidden" th:field="*{id}">
 
                         <div class="mb-3">
-                            <label for="titulo" class="form-label">Titulo</label>
+                            <label for="titulo" class="form-label">Título</label>
                             <input type="text" id="titulo" th:field="*{titulo}" class="form-control"
                                    th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'">
                             <div class="invalid-feedback" th:errors="*{titulo}"></div>
@@ -52,7 +52,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="inicio" class="form-label">Inicio</label>
+                            <label for="inicio" class="form-label">Início</label>
                             <input type="datetime-local" id="inicio" th:field="*{inicio}" class="form-control"
                                    th:classappend="${#fields.hasErrors('inicio')} ? 'is-invalid'">
                             <div class="invalid-feedback" th:errors="*{inicio}"></div>
@@ -67,7 +67,7 @@
 
                         <div class="row">
                             <div class="col-6 mb-3">
-                                <label for="cargaHoraria" class="form-label">Carga horaria (h)</label>
+                                <label for="cargaHoraria" class="form-label">Carga horária (h)</label>
                                 <input type="number" min="1" id="cargaHoraria" th:field="*{cargaHoraria}" class="form-control"
                                        th:classappend="${#fields.hasErrors('cargaHoraria')} ? 'is-invalid'">
                                 <div class="invalid-feedback" th:errors="*{cargaHoraria}"></div>
@@ -102,24 +102,24 @@
                         <table class="table table-bordered align-middle">
                             <thead class="table-light">
                             <tr>
-                                <th>Titulo</th>
-                                <th>Horario</th>
+                                <th>Título</th>
+                                <th>Horário</th>
                                 <th>Inscritos / Vagas</th>
-                                <th class="text-center">Acoes</th>
+                                <th class="text-center">Ações</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr th:each="item : ${atividades}">
                                 <td>
-                                    <div class="fw-semibold" th:text="${item.atividade.titulo}">Titulo</div>
+                                    <div class="fw-semibold" th:text="${item.atividade.titulo}">Título</div>
                                     <small class="text-muted" th:text="${item.atividade.tipo} + ' - ' + ${item.atividade.cargaHoraria} + 'h'">Detalhes</small>
                                 </td>
-                                <td class="small" th:text="${#temporals.format(item.atividade.inicio, 'dd/MM HH:mm')}">Horario</td>
+                                <td class="small" th:text="${#temporals.format(item.atividade.inicio, 'dd/MM HH:mm')}">Horário</td>
                                 <td th:text="${item.inscritosCount} + ' / ' + ${item.atividade.vagas}">0 / 30</td>
                                 <td class="text-center">
                                     <div class="d-flex flex-wrap justify-content-center gap-1">
                                         <a th:href="@{/organizador/atividades/{id}/presencas(id=${item.atividade.id})}"
-                                           class="btn btn-sm btn-success">Presencas</a>
+                                           class="btn btn-sm btn-success">Presenças</a>
                                         <a th:href="@{/organizador/eventos/{eventoId}/atividades(eventoId=${evento.id}, editarId=${item.atividade.id})}"
                                            class="btn btn-sm btn-outline-primary">Editar</a>
                                         <form th:action="@{/organizador/eventos/{eventoId}/atividades/{id}/excluir(eventoId=${evento.id}, id=${item.atividade.id})}"

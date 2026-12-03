@@ -1,29 +1,31 @@
 package br.edu.ifce.eventif.dto;
 
+import java.time.LocalDateTime;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import br.edu.ifce.eventif.model.TipoAtividade;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
-import java.time.LocalDateTime;
-import org.springframework.format.annotation.DateTimeFormat;
 
 public class AtividadeForm {
 
     private Long id;
 
-    @NotBlank(message = "O titulo da atividade e obrigatorio.")
-    @Size(max = 150, message = "O titulo deve ter no maximo 150 caracteres.")
+    @NotBlank(message = "O título da atividade é obrigatório.")
+    @Size(max = 150, message = "O título deve ter no máximo 150 caracteres.")
     private String titulo;
 
     @NotNull(message = "Selecione o tipo da atividade.")
     private TipoAtividade tipo;
 
     @NotBlank(message = "Informe o nome do ministrante.")
-    @Size(max = 120, message = "O ministrante deve ter no maximo 120 caracteres.")
+    @Size(max = 120, message = "O ministrante deve ter no máximo 120 caracteres.")
     private String ministrante;
 
-    @NotNull(message = "Informe a data e hora de inicio.")
+    @NotNull(message = "Informe a data e hora de início.")
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime inicio;
 
@@ -31,12 +33,12 @@ public class AtividadeForm {
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime fim;
 
-    @NotNull(message = "Informe a carga horaria.")
-    @Positive(message = "A carga horaria deve ser maior que zero.")
+    @NotNull(message = "Informe a carga horária.")
+    @Positive(message = "A carga horária deve ser maior que zero.")
     private Integer cargaHoraria;
 
     @NotNull(message = "Informe a quantidade de vagas.")
-    @Positive(message = "O numero de vagas deve ser maior que zero.")
+    @Positive(message = "O número de vagas deve ser maior que zero.")
     private Integer vagas;
 
     public Long getId() {

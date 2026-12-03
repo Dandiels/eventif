@@ -13,7 +13,7 @@
             <form th:action="${eventoForm.id == null} ? @{/organizador/eventos} : @{/organizador/eventos/{id}(id=${eventoForm.id})}"
                   th:object="${eventoForm}" method="post">
                 <div class="mb-3">
-                    <label for="titulo" class="form-label">Titulo</label>
+                    <label for="titulo" class="form-label">Título</label>
                     <input type="text" id="titulo" th:field="*{titulo}" class="form-control"
                            th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'">
                     <div class="invalid-feedback" th:errors="*{titulo}"></div>
@@ -38,7 +38,7 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="dataInicio" class="form-label">Data de inicio</label>
+                        <label for="dataInicio" class="form-label">Data de início</label>
                         <input type="date" id="dataInicio" th:field="*{dataInicio}" class="form-control"
                                th:classappend="${#fields.hasErrors('dataInicio')} ? 'is-invalid'">
                         <div class="invalid-feedback" th:errors="*{dataInicio}"></div>
@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="descricao" class="form-label">Descricao</label>
+                    <label for="descricao" class="form-label">Descrição</label>
                     <textarea id="descricao" rows="4" th:field="*{descricao}" class="form-control"
                               th:classappend="${#fields.hasErrors('descricao')} ? 'is-invalid'"></textarea>
                     <div class="invalid-feedback" th:errors="*{descricao}"></div>

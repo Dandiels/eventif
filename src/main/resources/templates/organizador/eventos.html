@@ -12,26 +12,26 @@
     </div>
 
     <div th:if="${#lists.isEmpty(eventos)}" class="alert alert-info">
-        Voce ainda nao cadastrou nenhum evento.
+        Você ainda não cadastrou nenhum evento.
     </div>
 
     <div class="table-responsive" th:if="${!#lists.isEmpty(eventos)}">
         <table class="table table-bordered align-middle bg-white shadow-sm">
             <thead class="table-light">
             <tr>
-                <th>Titulo</th>
+                <th>Título</th>
                 <th>Categoria</th>
-                <th>Periodo</th>
+                <th>Período</th>
                 <th>Status</th>
-                <th class="text-center">Acoes</th>
+                <th class="text-center">Ações</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="evento : ${eventos}">
-                <td class="fw-semibold" th:text="${evento.titulo}">Titulo</td>
+                <td class="fw-semibold" th:text="${evento.titulo}">Título</td>
                 <td th:text="${evento.categoria.nome}">Categoria</td>
                 <td class="small">
-                    <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">Inicio</span>
+                    <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">Início</span>
                     a
                     <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">Fim</span>
                 </td>

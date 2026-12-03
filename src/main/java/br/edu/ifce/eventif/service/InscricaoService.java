@@ -1,5 +1,11 @@
 package br.edu.ifce.eventif.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Evento;
 import br.edu.ifce.eventif.model.Inscricao;
@@ -8,10 +14,6 @@ import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.AtividadeRepository;
 import br.edu.ifce.eventif.repository.EventoRepository;
 import br.edu.ifce.eventif.repository.InscricaoRepository;
-import java.time.LocalDateTime;
-import java.util.List;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
@@ -32,20 +34,20 @@ public class InscricaoService {
 
     public Inscricao inscrever(Long atividadeId, Usuario participante) {
         Atividade atividade = atividadeRepository.findWithEventoById(atividadeId)
-                .orElseThrow(() -> new RegraNegocioException("Atividade nao encontrada."));
+                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
 
         Evento evento = atividade.getEvento();
         if (evento.getStatus() != StatusEvento.PUBLICADO) {
-            throw new RegraNegocioException("So e possivel se inscrever em atividades de eventos PUBLICADOS.");
+            throw new RegraNegocioException("Só é possível se inscrever em atividades de eventos PUBLICADOS.");
         }
 
         if (inscricaoRepository.existsByUsuarioIdAndAtividadeId(participante.getId(), atividade.getId())) {
-            throw new RegraNegocioException("Voce ja esta inscrito nesta atividade.");
+            throw new RegraNegocioException("Você já está inscrito nesta atividade.");
         }
 
         long inscritosAtuais = inscricaoRepository.countByAtividadeId(atividade.getId());
         if (inscritosAtuais >= atividade.getVagas()) {
-            throw new RegraNegocioException("As vagas para esta atividade estao esgotadas.");
+            throw new RegraNegocioException("As vagas para esta atividade estão esgotadas.");
         }
 
         Inscricao inscricao = new Inscricao(LocalDateTime.now(), false, participante, atividade);
@@ -54,13 +56,13 @@ public class InscricaoService {
 
     public void cancelarInscricao(Long inscricaoId, Usuario participante) {
         Inscricao inscricao = inscricaoRepository.findByIdAndUsuarioId(inscricaoId, participante.getId())
-                .orElseThrow(() -> new AcessoNegadoException("Inscricao nao encontrada para o usuario autenticado."));
+                .orElseThrow(() -> new AcessoNegadoException("Inscrição não encontrada para o usuário autenticado."));
 
         Atividade atividade = atividadeRepository.findWithEventoById(inscricao.getAtividade().getId())
-                .orElseThrow(() -> new RegraNegocioException("Atividade nao encontrada."));
+                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
 
         if (!LocalDateTime.now().isBefore(atividade.getInicio())) {
-            throw new RegraNegocioException("O cancelamento so e permitido antes do inicio da atividade.");
+            throw new RegraNegocioException("O cancelamento só é permitido antes do início da atividade.");
         }
 
         inscricaoRepository.delete(inscricao);
@@ -74,9 +76,9 @@ public class InscricaoService {
     @Transactional(readOnly = true)
     public Atividade buscarAtividadeParaPresenca(Long atividadeId, Usuario organizador) {
         Atividade atividade = atividadeRepository.findWithEventoById(atividadeId)
-                .orElseThrow(() -> new RegraNegocioException("Atividade nao encontrada."));
+                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
         if (!atividade.getEvento().getOrganizador().getId().equals(organizador.getId())) {
-            throw new AcessoNegadoException("Voce nao tem permissao para gerenciar a presenca desta atividade.");
+            throw new AcessoNegadoException("Você não tem permissão para gerenciar a presença desta atividade.");
         }
         return atividade;
     }
@@ -102,10 +104,10 @@ public class InscricaoService {
     @Transactional(readOnly = true)
     public CertificadoDados gerarCertificado(Long eventoId, Usuario participante) {
         Evento evento = eventoRepository.findWithAtividadesById(eventoId)
-                .orElseThrow(() -> new RegraNegocioException("Evento nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Evento não encontrado."));
 
         if (evento.getStatus() != StatusEvento.ENCERRADO) {
-            throw new RegraNegocioException("O certificado so esta disponivel para eventos ENCERRADOS.");
+            throw new RegraNegocioException("O certificado só está disponível para eventos ENCERRADOS.");
         }
 
         List<Inscricao> presencas = inscricaoRepository
@@ -114,7 +116,7 @@ public class InscricaoService {
 
         if (presencas.isEmpty()) {
             throw new RegraNegocioException(
-                    "O certificado exige presenca registrada em pelo menos uma atividade deste evento.");
+                    "O certificado exige presença registrada em pelo menos uma atividade deste evento.");
         }
 
         int cargaHorariaTotal = presencas.stream()

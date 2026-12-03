@@ -1,5 +1,19 @@
 package br.edu.ifce.eventif.controller;
 
+import java.security.Principal;
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import br.edu.ifce.eventif.dto.AtividadeForm;
 import br.edu.ifce.eventif.dto.EventoForm;
 import br.edu.ifce.eventif.model.Atividade;
@@ -14,18 +28,6 @@ import br.edu.ifce.eventif.service.InscricaoService;
 import br.edu.ifce.eventif.service.RegraNegocioException;
 import br.edu.ifce.eventif.service.UsuarioService;
 import jakarta.validation.Valid;
-import java.security.Principal;
-import java.util.List;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/organizador")
@@ -158,7 +160,7 @@ public class OrganizadorController {
         try {
             Usuario organizador = usuarioService.buscarPorEmail(principal.getName());
             eventoService.excluirEvento(id, organizador);
-            redirectAttributes.addFlashAttribute("sucesso", "Evento excluido com sucesso.");
+            redirectAttributes.addFlashAttribute("sucesso", "Evento excluído com sucesso.");
         } catch (RegraNegocioException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
         }
@@ -313,7 +315,7 @@ public class OrganizadorController {
         try {
             Usuario organizador = usuarioService.buscarPorEmail(principal.getName());
             inscricaoService.atualizarPresencas(atividadeId, presentesIds, organizador);
-            redirectAttributes.addFlashAttribute("sucesso", "Presencas registradas com sucesso!");
+            redirectAttributes.addFlashAttribute("sucesso", "Presenças registradas com sucesso!");
         } catch (RegraNegocioException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
         }

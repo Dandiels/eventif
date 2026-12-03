@@ -1,9 +1,5 @@
 package br.edu.ifce.eventif.controller;
 
-import br.edu.ifce.eventif.dto.CadastroForm;
-import br.edu.ifce.eventif.service.RegraNegocioException;
-import br.edu.ifce.eventif.service.UsuarioService;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,6 +7,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import br.edu.ifce.eventif.dto.CadastroForm;
+import br.edu.ifce.eventif.service.RegraNegocioException;
+import br.edu.ifce.eventif.service.UsuarioService;
+import jakarta.validation.Valid;
 
 @Controller
 public class AuthController {
@@ -45,7 +46,7 @@ public class AuthController {
 
         try {
             usuarioService.cadastrarParticipante(form.getNome(), form.getEmail(), form.getSenha());
-            redirectAttributes.addFlashAttribute("sucesso", "Conta criada com sucesso! Faca login para continuar.");
+            redirectAttributes.addFlashAttribute("sucesso", "Conta criada com sucesso! Faça login para continuar.");
             return "redirect:/login";
         } catch (RegraNegocioException ex) {
             bindingResult.rejectValue("email", "email.duplicado", ex.getMessage());

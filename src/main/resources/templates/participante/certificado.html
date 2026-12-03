@@ -25,21 +25,21 @@
     </div>
 
     <div class="certificado-borda shadow-sm text-center">
-        <p class="text-uppercase text-success fw-bold mb-1">Instituto Federal do Ceara - Campus Maracanau</p>
-        <h1 class="display-6 fw-bold mb-4">CERTIFICADO DE PARTICIPACAO</h1>
+        <p class="text-uppercase text-success fw-bold mb-1">Instituto Federal do Ceará - Campus Maracanaú</p>
+        <h1 class="display-6 fw-bold mb-4">CERTIFICADO DE PARTICIPAÇÃO</h1>
 
         <p class="fs-5 mb-4">
             Certificamos que <strong th:text="${certificado.participante.nome}">Nome do Participante</strong>
             participou do evento <strong th:text="${certificado.evento.titulo}">Nome do Evento</strong>,
-            realizado em <span th:text="${certificado.evento.local}">Local</span> no periodo de
+            realizado em <span th:text="${certificado.evento.local}">Local</span> no período de
             <span th:text="${#temporals.format(certificado.evento.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span>
             a
             <span th:text="${#temporals.format(certificado.evento.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>,
-            com carga horaria total de <strong th:text="${certificado.cargaHorariaTotal} + ' horas'">0 horas</strong>.
+            com carga horária total de <strong th:text="${certificado.cargaHorariaTotal} + ' horas'">0 horas</strong>.
         </p>
 
         <div class="text-start mx-auto mb-4" style="max-width: 650px;">
-            <h2 class="h6 text-uppercase text-muted">Atividades com presenca confirmada:</h2>
+            <h2 class="h6 text-uppercase text-muted">Atividades com presença confirmada:</h2>
             <ul class="list-group list-group-flush">
                 <li class="list-group-item d-flex justify-content-between" th:each="item : ${certificado.presencas}">
                     <span th:text="${item.atividade.titulo} + ' (' + ${item.atividade.tipo} + ')'">Atividade</span>
@@ -49,7 +49,7 @@
         </div>
 
         <p class="text-muted small mb-0">
-            Maracanau - CE, emitido em <span th:text="${#temporals.format(dataEmissao, 'dd/MM/yyyy')}">01/01/2026</span>
+            Maracanaú - CE, emitido em <span th:text="${#temporals.format(dataEmissao, 'dd/MM/yyyy')}">01/01/2026</span>
         </p>
     </div>
 </div>

@@ -1,5 +1,15 @@
 package br.edu.ifce.eventif.service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Categoria;
 import br.edu.ifce.eventif.model.Evento;
@@ -10,13 +20,6 @@ import br.edu.ifce.eventif.repository.AtividadeRepository;
 import br.edu.ifce.eventif.repository.CategoriaRepository;
 import br.edu.ifce.eventif.repository.EventoRepository;
 import br.edu.ifce.eventif.repository.InscricaoRepository;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
@@ -49,9 +52,9 @@ public class EventoService {
     @Transactional(readOnly = true)
     public Evento buscarEventoPublicadoPorId(Long eventoId) {
         Evento evento = eventoRepository.findWithAtividadesById(eventoId)
-                .orElseThrow(() -> new RegraNegocioException("Evento nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Evento não encontrado."));
         if (evento.getStatus() != StatusEvento.PUBLICADO) {
-            throw new RegraNegocioException("Este evento nao esta disponivel para visualizacao publica.");
+            throw new RegraNegocioException("Este evento não está disponível para visualização pública.");
         }
         return evento;
     }
@@ -76,7 +79,7 @@ public class EventoService {
     @Transactional(readOnly = true)
     public Evento buscarEventoDoOrganizador(Long eventoId, Usuario organizador) {
         Evento evento = eventoRepository.findWithAtividadesById(eventoId)
-                .orElseThrow(() -> new RegraNegocioException("Evento nao encontrado."));
+                .orElseThrow(() -> new RegraNegocioException("Evento não encontrado."));
         validarDonoEvento(evento, organizador);
         return evento;
     }
@@ -136,7 +139,7 @@ public class EventoService {
     public Evento publicarEvento(Long eventoId, Usuario organizador) {
         Evento evento = buscarEventoDoOrganizador(eventoId, organizador);
         if (evento.getStatus() == StatusEvento.ENCERRADO) {
-            throw new RegraNegocioException("Um evento encerrado nao pode voltar a ser publicado.");
+            throw new RegraNegocioException("Um evento encerrado não pode voltar a ser publicado.");
         }
         evento.setStatus(StatusEvento.PUBLICADO);
         return eventoRepository.save(evento);
@@ -151,7 +154,7 @@ public class EventoService {
     @Transactional(readOnly = true)
     public Atividade buscarAtividadeDoOrganizador(Long atividadeId, Usuario organizador) {
         Atividade atividade = atividadeRepository.findWithEventoById(atividadeId)
-                .orElseThrow(() -> new RegraNegocioException("Atividade nao encontrada."));
+                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
         validarDonoEvento(atividade.getEvento(), organizador);
         return atividade;
     }
@@ -198,7 +201,7 @@ public class EventoService {
         long inscritosAtuais = inscricaoRepository.countByAtividadeId(atividade.getId());
         if (vagas < inscritosAtuais) {
             throw new RegraNegocioException(
-                    "O numero de vagas nao pode ser menor que a quantidade de inscritos atuais (" + inscritosAtuais + ").");
+                    "O número de vagas não pode ser menor que a quantidade de inscritos atuais (" + inscritosAtuais + ").");
         }
 
         atividade.setTitulo(titulo.trim());
@@ -222,37 +225,41 @@ public class EventoService {
             throw new RegraNegocioException("Selecione uma categoria.");
         }
         return categoriaRepository.findById(categoriaId)
-                .orElseThrow(() -> new RegraNegocioException("Categoria nao encontrada."));
+                .orElseThrow(() -> new RegraNegocioException("Categoria não encontrada."));
     }
 
     private void validarPeriodoEvento(LocalDate dataInicio, LocalDate dataFim) {
         if (dataInicio == null || dataFim == null) {
-            throw new RegraNegocioException("Data de inicio e data de fim sao obrigatorias.");
+            throw new RegraNegocioException("Data de início e data de fim são obrigatórias.");
         }
         if (dataFim.isBefore(dataInicio)) {
-            throw new RegraNegocioException("A data de fim do evento nao pode ser anterior a data de inicio.");
+            throw new RegraNegocioException("A data de fim do evento não pode ser anterior a data de início.");
         }
     }
 
     private void validarHorarioAtividade(Evento evento, LocalDateTime inicio, LocalDateTime fim) {
         if (inicio == null || fim == null) {
-            throw new RegraNegocioException("Horario de inicio e fim da atividade sao obrigatorios.");
+            throw new RegraNegocioException("Horário de início e fim da atividade são obrigatórios.");
         }
         if (!fim.isAfter(inicio)) {
-            throw new RegraNegocioException("O horario de fim da atividade deve ser posterior ao horario de inicio.");
+            throw new RegraNegocioException("O horário de fim da atividade deve ser posterior ao horário de início.");
         }
         LocalDate diaInicioAtividade = inicio.toLocalDate();
         LocalDate diaFimAtividade = fim.toLocalDate();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         if (diaInicioAtividade.isBefore(evento.getDataInicio()) || diaFimAtividade.isAfter(evento.getDataFim())) {
             throw new RegraNegocioException(
-                    "A atividade deve ocorrer dentro do periodo do evento ("
-                            + evento.getDataInicio() + " a " + evento.getDataFim() + ").");
+                    "A atividade deve ocorrer dentro do período do evento ("
+                            + evento.getDataInicio().format(formatter)
+                            + " a "
+                            + evento.getDataFim().format(formatter)
+                            + ").");
         }
     }
 
     private void validarDonoEvento(Evento evento, Usuario organizador) {
         if (evento.getOrganizador() == null || !evento.getOrganizador().getId().equals(organizador.getId())) {
-            throw new AcessoNegadoException("Voce nao tem permissao para gerenciar este evento.");
+            throw new AcessoNegadoException("Você não tem permissão para gerenciar este evento.");
         }
     }
 }

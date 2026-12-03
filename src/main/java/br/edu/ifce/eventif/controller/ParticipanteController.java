@@ -1,15 +1,10 @@
 package br.edu.ifce.eventif.controller;
 
-import br.edu.ifce.eventif.model.Inscricao;
-import br.edu.ifce.eventif.model.Usuario;
-import br.edu.ifce.eventif.service.CertificadoDados;
-import br.edu.ifce.eventif.service.InscricaoService;
-import br.edu.ifce.eventif.service.RegraNegocioException;
-import br.edu.ifce.eventif.service.UsuarioService;
 import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,6 +13,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import br.edu.ifce.eventif.model.Inscricao;
+import br.edu.ifce.eventif.model.Usuario;
+import br.edu.ifce.eventif.service.CertificadoDados;
+import br.edu.ifce.eventif.service.InscricaoService;
+import br.edu.ifce.eventif.service.RegraNegocioException;
+import br.edu.ifce.eventif.service.UsuarioService;
 
 @Controller
 @RequestMapping("/participante")
@@ -40,7 +42,7 @@ public class ParticipanteController {
         try {
             Usuario participante = usuarioService.buscarPorEmail(principal.getName());
             inscricaoService.inscrever(atividadeId, participante);
-            redirectAttributes.addFlashAttribute("sucesso", "Inscricao realizada com sucesso!");
+            redirectAttributes.addFlashAttribute("sucesso", "Inscrição realizada com sucesso!");
         } catch (RegraNegocioException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
         }
@@ -64,7 +66,7 @@ public class ParticipanteController {
         try {
             Usuario participante = usuarioService.buscarPorEmail(principal.getName());
             inscricaoService.cancelarInscricao(inscricaoId, participante);
-            redirectAttributes.addFlashAttribute("sucesso", "Inscricao cancelada com sucesso.");
+            redirectAttributes.addFlashAttribute("sucesso", "Inscrição cancelada com sucesso.");
         } catch (RegraNegocioException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
         }

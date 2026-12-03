@@ -13,12 +13,12 @@
     <div class="card shadow-sm mb-4">
         <div class="card-body">
             <span class="badge bg-success mb-2" th:text="${evento.categoria.nome}">Categoria</span>
-            <h1 class="h3" th:text="${evento.titulo}">Titulo do Evento</h1>
-            <p class="text-muted" th:text="${evento.descricao}">Descricao completa</p>
+            <h1 class="h3" th:text="${evento.titulo}">Título do Evento</h1>
+            <p class="text-muted" th:text="${evento.descricao}">Descrição completa</p>
             <div class="row small text-secondary">
                 <div class="col-md-4"><strong>Local:</strong> <span th:text="${evento.local}">Local</span></div>
                 <div class="col-md-4">
-                    <strong>Periodo:</strong>
+                    <strong>Período:</strong>
                     <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span>
                     a
                     <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>
@@ -41,10 +41,10 @@
                 <th>Atividade</th>
                 <th>Tipo</th>
                 <th>Ministrante</th>
-                <th>Horario</th>
-                <th>Carga Horaria</th>
+                <th>Horário</th>
+                <th>Carga Horária</th>
                 <th>Vagas Restantes</th>
-                <th class="text-center">Acao</th>
+                <th class="text-center">Ação</th>
             </tr>
             </thead>
             <tbody>
@@ -53,8 +53,8 @@
                 <td><span class="badge bg-secondary" th:text="${item.atividade.tipo}">PALESTRA</span></td>
                 <td th:text="${item.atividade.ministrante}">Ministrante</td>
                 <td class="small">
-                    <div th:text="${#temporals.format(item.atividade.inicio, 'dd/MM/yyyy HH:mm')}">Inicio</div>
-                    <div class="text-muted" th:text="'ate ' + ${#temporals.format(item.atividade.fim, 'dd/MM/yyyy HH:mm')}">Fim</div>
+                    <div th:text="${#temporals.format(item.atividade.inicio, 'dd/MM/yyyy HH:mm')}">Início</div>
+                    <div class="text-muted" th:text="'até ' + ${#temporals.format(item.atividade.fim, 'dd/MM/yyyy HH:mm')}">Fim</div>
                 </td>
                 <td th:text="${item.atividade.cargaHoraria} + 'h'">2h</td>
                 <td>

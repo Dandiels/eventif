@@ -13,10 +13,10 @@
                     <h1 class="h4 mb-3 text-center">Acessar o EventIF</h1>
 
                     <div th:if="${param.error}" class="alert alert-danger">
-                        E-mail ou senha invalidos.
+                        E-mail ou senha inválidos.
                     </div>
                     <div th:if="${param.logout}" class="alert alert-info">
-                        Voce saiu da sua conta.
+                        Você saiu da sua conta.
                     </div>
 
                     <form th:action="@{/login}" method="post">
@@ -33,7 +33,7 @@
 
                     <hr>
                     <p class="text-center small mb-0">
-                        Ainda nao tem conta? <a th:href="@{/cadastro}">Cadastre-se aqui</a>
+                        Ainda não tem conta? <a th:href="@{/cadastro}">Cadastre-se aqui</a>
                     </p>
                 </div>
             </div>

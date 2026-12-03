@@ -7,8 +7,8 @@ public class CategoriaForm {
 
     private Long id;
 
-    @NotBlank(message = "O nome da categoria e obrigatorio.")
-    @Size(max = 100, message = "O nome deve ter no maximo 100 caracteres.")
+    @NotBlank(message = "O nome da categoria é obrigatório.")
+    @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres.")
     private String nome;
 
     public Long getId() {

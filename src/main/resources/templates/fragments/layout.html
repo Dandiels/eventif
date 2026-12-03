@@ -20,13 +20,13 @@
                     <a class="nav-link" th:href="@{/}">Eventos</a>
                 </li>
                 <li class="nav-item" sec:authorize="hasRole('PARTICIPANTE')">
-                    <a class="nav-link" th:href="@{/participante/inscricoes}">Minhas inscricoes</a>
+                    <a class="nav-link" th:href="@{/participante/inscricoes}">Minhas inscrições</a>
                 </li>
                 <li class="nav-item" sec:authorize="hasRole('ORGANIZADOR')">
                     <a class="nav-link" th:href="@{/organizador/eventos}">Meus eventos</a>
                 </li>
                 <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin}">Administracao</a>
+                    <a class="nav-link" th:href="@{/admin}">Administração</a>
                 </li>
             </ul>
             <div class="d-flex align-items-center gap-2">
@@ -54,7 +54,7 @@
 
 <footer th:fragment="footer" class="bg-light border-top py-3 mt-5">
     <div class="container text-center text-muted small">
-        EventIF - Sistema de Gestao de Eventos Academicos | IFCE Campus Maracanau
+        EventIF - Sistema de Gestão de Eventos Acadêmicos | IFCE Campus Maracanaú
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </footer>

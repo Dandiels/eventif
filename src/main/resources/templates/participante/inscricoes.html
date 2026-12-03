@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Minhas Inscricoes')}"></head>
+<head th:replace="~{fragments/layout :: head('Minhas Inscrições')}"></head>
 <body class="d-flex flex-column min-vh-100">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
 <main class="container flex-grow-1">
-    <h1 class="h3 mb-4">Minhas Inscricoes</h1>
+    <h1 class="h3 mb-4">Minhas Inscrições</h1>
 
     <div th:if="${#lists.isEmpty(inscricoes)}" class="alert alert-info">
-        Voce ainda nao possui inscricoes em atividades. <a th:href="@{/}">Explorar eventos</a>.
+        Você ainda não possui inscrições em atividades. <a th:href="@{/}">Explorar eventos</a>.
     </div>
 
     <div class="table-responsive" th:if="${!#lists.isEmpty(inscricoes)}">
@@ -19,9 +19,9 @@
                 <th>Evento</th>
                 <th>Status do Evento</th>
                 <th>Atividade</th>
-                <th>Data e Horario</th>
-                <th>Presenca</th>
-                <th class="text-center">Acoes</th>
+                <th>Data e Horário</th>
+                <th>Presença</th>
+                <th class="text-center">Ações</th>
             </tr>
             </thead>
             <tbody>
@@ -46,7 +46,7 @@
                           th:action="@{/participante/inscricoes/{id}/cancelar(id=${insc.id})}"
                           method="post"
                           class="d-inline">
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar inscricao</button>
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar inscrição</button>
                     </form>
 
                     <a th:if="${insc.atividade.evento.status.name() == 'ENCERRADO' and insc.presente}"

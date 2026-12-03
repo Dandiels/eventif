@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Presencas da Atividade')}"></head>
+<head th:replace="~{fragments/layout :: head('Presenças da Atividade')}"></head>
 <body class="d-flex flex-column min-vh-100">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
@@ -8,14 +8,14 @@
 <main class="container flex-grow-1">
     <div class="mb-3">
         <a th:href="@{/organizador/eventos/{id}/atividades(id=${atividade.evento.id})}"
-           class="btn btn-link px-0 text-decoration-none">← Voltar as atividades do evento</a>
+           class="btn btn-link px-0 text-decoration-none">← Voltar às atividades do evento</a>
     </div>
 
-    <h1 class="h3 mb-1" th:text="'Presencas: ' + ${atividade.titulo}">Presencas</h1>
+    <h1 class="h3 mb-1" th:text="'Presenças: ' + ${atividade.titulo}">Presenças</h1>
     <p class="text-muted mb-4" th:text="'Evento: ' + ${atividade.evento.titulo}">Evento</p>
 
     <div th:if="${#lists.isEmpty(inscricoes)}" class="alert alert-info">
-        Nenhum participante inscrito nesta atividade ate o momento.
+        Nenhum participante inscrito nesta atividade até o momento.
     </div>
 
     <form th:if="${!#lists.isEmpty(inscricoes)}"
@@ -47,7 +47,7 @@
                 </table>
             </div>
         </div>
-        <button type="submit" class="btn btn-success">Salvar presencas</button>
+        <button type="submit" class="btn btn-success">Salvar presenças</button>
     </form>
 </main>
 

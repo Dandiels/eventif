@@ -1,11 +1,12 @@
 package br.edu.ifce.eventif.controller;
 
-import br.edu.ifce.eventif.service.AcessoNegadoException;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import br.edu.ifce.eventif.service.AcessoNegadoException;
+import jakarta.servlet.http.HttpServletResponse;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {

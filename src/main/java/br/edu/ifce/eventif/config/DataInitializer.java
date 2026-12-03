@@ -1,5 +1,14 @@
 package br.edu.ifce.eventif.config;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.annotation.Transactional;
+
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Categoria;
 import br.edu.ifce.eventif.model.Evento;
@@ -14,13 +23,6 @@ import br.edu.ifce.eventif.repository.EventoRepository;
 import br.edu.ifce.eventif.repository.InscricaoRepository;
 import br.edu.ifce.eventif.repository.PerfilRepository;
 import br.edu.ifce.eventif.repository.UsuarioRepository;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.transaction.annotation.Transactional;
 
 @Configuration
 public class DataInitializer {
@@ -67,16 +69,16 @@ public class DataInitializer {
                     perfilParticipante
             );
 
-            Categoria catComputacao = obterOuCriarCategoria(categoriaRepository, "Computacao e Tecnologia");
-            Categoria catCiencias = obterOuCriarCategoria(categoriaRepository, "Ciencias e Inovacao");
+            Categoria catComputacao = obterOuCriarCategoria(categoriaRepository, "Computação e Tecnologia");
+            Categoria catCiencias = obterOuCriarCategoria(categoriaRepository, "Ciências e Inovação");
 
             if (eventoRepository.count() == 0) {
                 LocalDate hoje = LocalDate.now();
 
                 Evento eventoPublicado = new Evento();
-                eventoPublicado.setTitulo("Semana da Computacao IFCE");
+                eventoPublicado.setTitulo("Semana da Computação IFCE");
                 eventoPublicado.setDescricao("Palestras, minicursos e oficinas sobre desenvolvimento de software, arquitetura e pesquisa.");
-                eventoPublicado.setLocal("Auditorio Central - IFCE Campus Maracanau");
+                eventoPublicado.setLocal("Auditório Central - IFCE Campus Maracanaú");
                 eventoPublicado.setDataInicio(hoje.plusDays(10));
                 eventoPublicado.setDataFim(hoje.plusDays(13));
                 eventoPublicado.setStatus(StatusEvento.PUBLICADO);
@@ -84,7 +86,7 @@ public class DataInitializer {
                 eventoPublicado.setOrganizador(organizador);
 
                 Atividade ativ1 = new Atividade();
-                ativ1.setTitulo("Spring Boot na Pratica");
+                ativ1.setTitulo("Spring Boot na Prática");
                 ativ1.setTipo(TipoAtividade.MINICURSO);
                 ativ1.setMinistrante("Prof. Corneli Gomes");
                 ativ1.setInicio(hoje.plusDays(10).atTime(9, 0));
@@ -104,9 +106,9 @@ public class DataInitializer {
                 eventoPublicado.adicionarAtividade(ativ2);
 
                 Evento eventoEncerrado = new Evento();
-                eventoEncerrado.setTitulo("Jornada de Inovacao e Pesquisa");
-                eventoEncerrado.setDescricao("Mostra de projetos cientificos, oficinas praticas e apresentacoes academicas.");
-                eventoEncerrado.setLocal("Laboratorio de Inovacao - IFCE");
+                eventoEncerrado.setTitulo("Jornada de Inovação e Pesquisa");
+                eventoEncerrado.setDescricao("Mostra de projetos científicos, oficinas práticas e apresentações acadêmicas.");
+                eventoEncerrado.setLocal("Laboratório de Inovação - IFCE");
                 eventoEncerrado.setDataInicio(hoje.minusDays(15));
                 eventoEncerrado.setDataFim(hoje.minusDays(12));
                 eventoEncerrado.setStatus(StatusEvento.ENCERRADO);
@@ -114,7 +116,7 @@ public class DataInitializer {
                 eventoEncerrado.setOrganizador(organizador);
 
                 Atividade ativEncerrada = new Atividade();
-                ativEncerrada.setTitulo("Oficina de Analise de Dados");
+                ativEncerrada.setTitulo("Oficina de Análise de Dados");
                 ativEncerrada.setTipo(TipoAtividade.OFICINA);
                 ativEncerrada.setMinistrante("Dr. Carlos Alberto");
                 ativEncerrada.setInicio(hoje.minusDays(14).atTime(8, 30));
