@@ -19,9 +19,15 @@
 </head>
 <body class="bg-light py-4">
 <div class="container">
-    <div class="d-flex justify-content-between mb-3 no-print">
+    <div class="d-flex justify-content-between align-items-center mb-3 d-print-none">
         <a th:href="@{/participante/inscricoes}" class="btn btn-outline-secondary">← Voltar</a>
-        <button onclick="window.print()" class="btn btn-success">Imprimir / Salvar PDF</button>
+        <div class="d-flex gap-2">
+            <a th:href="@{/participante/eventos/{eventoId}/certificado/pdf(eventoId=${certificado.evento.id})}"
+              class="btn btn-outline-success">
+                Baixar PDF
+            </a>
+            <button type="button" class="btn btn-success" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
     </div>
 
     <div class="certificado-borda shadow-sm text-center">
@@ -35,11 +41,12 @@
             <span th:text="${#temporals.format(certificado.evento.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span>
             a
             <span th:text="${#temporals.format(certificado.evento.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>,
-            com carga horária total de <strong th:text="${certificado.cargaHorariaTotal} + ' horas'">0 horas</strong>.
+            com carga horária total de <strong th:text="${certificado.cargaHorariaTotal} + ' horas'">0 horas</strong>
+            nas atividades com presença confirmada.
         </p>
 
         <div class="mx-auto mb-4" style="max-width: 540px;">
-            <h2 class="h6 text-uppercase text-muted text-center mb-2">Atividades com presença confirmada:</h2>
+            <h2 class="h6 text-uppercase text-muted text-center mb-2">Atividades com presença confirmada</h2>
             <ul class="list-group list-group-flush border-top border-bottom">
                 <li class="list-group-item d-flex justify-content-between align-items-center gap-3"
                     th:each="item : ${certificado.presencas}">

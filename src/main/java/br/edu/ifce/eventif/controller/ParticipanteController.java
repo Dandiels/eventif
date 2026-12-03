@@ -5,6 +5,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +20,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import br.edu.ifce.eventif.model.Inscricao;
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.service.CertificadoDados;
+import br.edu.ifce.eventif.service.CertificadoPdfService;
 import br.edu.ifce.eventif.service.InscricaoService;
 import br.edu.ifce.eventif.service.RegraNegocioException;
 import br.edu.ifce.eventif.service.UsuarioService;
@@ -27,10 +31,15 @@ public class ParticipanteController {
 
     private final InscricaoService inscricaoService;
     private final UsuarioService usuarioService;
+    private final CertificadoPdfService certificadoPdfService;
 
-    public ParticipanteController(InscricaoService inscricaoService, UsuarioService usuarioService) {
+    public ParticipanteController(
+            InscricaoService inscricaoService,
+            UsuarioService usuarioService,
+            CertificadoPdfService certificadoPdfService) {
         this.inscricaoService = inscricaoService;
         this.usuarioService = usuarioService;
+        this.certificadoPdfService = certificadoPdfService;
     }
 
     @PostMapping("/atividades/{atividadeId}/inscrever")
@@ -88,6 +97,30 @@ public class ParticipanteController {
         } catch (RegraNegocioException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
             return "redirect:/participante/inscricoes";
+        }
+    }
+
+    @GetMapping("/eventos/{eventoId}/certificado/pdf")
+    public ResponseEntity<byte[]> baixarCertificadoPdf(
+            @PathVariable Long eventoId,
+            Principal principal,
+            RedirectAttributes redirectAttributes) {
+        try {
+            Usuario participante = usuarioService.buscarPorEmail(principal.getName());
+            CertificadoDados certificado = inscricaoService.gerarCertificado(eventoId, participante);
+            byte[] pdfBytes = certificadoPdfService.gerarPdf(certificado);
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .header(
+                            HttpHeaders.CONTENT_DISPOSITION,
+                            "attachment; filename=\"certificado-evento-" + eventoId + ".pdf\"")
+                    .body(pdfBytes);
+        } catch (RegraNegocioException ex) {
+            redirectAttributes.addFlashAttribute("erro", ex.getMessage());
+            return ResponseEntity.status(302)
+                    .header(HttpHeaders.LOCATION, "/participante/inscricoes")
+                    .build();
         }
     }
 }
