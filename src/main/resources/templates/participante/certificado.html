@@ -38,12 +38,13 @@
             com carga horária total de <strong th:text="${certificado.cargaHorariaTotal} + ' horas'">0 horas</strong>.
         </p>
 
-        <div class="text-start mx-auto mb-4" style="max-width: 650px;">
-            <h2 class="h6 text-uppercase text-muted">Atividades com presença confirmada:</h2>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item d-flex justify-content-between" th:each="item : ${certificado.presencas}">
-                    <span th:text="${item.atividade.titulo} + ' (' + ${item.atividade.tipo} + ')'">Atividade</span>
-                    <strong th:text="${item.atividade.cargaHoraria} + 'h'">2h</strong>
+        <div class="mx-auto mb-4" style="max-width: 540px;">
+            <h2 class="h6 text-uppercase text-muted text-center mb-2">Atividades com presença confirmada:</h2>
+            <ul class="list-group list-group-flush border-top border-bottom">
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-3"
+                    th:each="item : ${certificado.presencas}">
+                    <span class="text-start" th:text="${item.atividade.titulo} + ' (' + ${item.atividade.tipo} + ')'">Atividade</span>
+                    <strong class="text-nowrap" th:text="${item.atividade.cargaHoraria} + 'h'">2h</strong>
                 </li>
             </ul>
         </div>
